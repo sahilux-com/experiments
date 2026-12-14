@@ -12,7 +12,21 @@ enum Screen: Equatable {
 /// rewards). The shader transitions from the reference recording belong here: iOS 17's
 /// `.layerEffect` / `.distortionEffect` can be driven from `screen` on the two layers below.
 struct RootView: View {
-    @State private var screen: Screen = .home
+    @State private var screen: Screen = RootView.launchScreen
+
+    /// Debug builds can start on another screen: `-screen overview` or `-screen rewards`.
+    /// For simulator screenshots, where nothing can tap the dock.
+    private static var launchScreen: Screen {
+        #if DEBUG
+        switch UserDefaults.standard.string(forKey: "screen") ?? "" {
+        case "overview": return .overview
+        case "rewards": return .rewards
+        default: return .home
+        }
+        #else
+        return .home
+        #endif
+    }
 
     var body: some View {
         GeometryReader { geo in
