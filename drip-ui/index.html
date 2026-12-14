@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Brands on Drip – dummy UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Newsreader:opsz,wght@6..72,500&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fixed 393 × 852 stage (iPhone logical size), scaled to fit the window. -->
+  <div class="viewport">
+    <div class="stage" id="stage" data-screen="home">
+
+      <div class="statusbar" aria-hidden="true">
+        <span class="sb-time">3:59</span>
+        <span class="sb-island"></span>
+        <span class="sb-icons">
+          <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8" opacity=".35"/></svg>
+          <svg viewBox="0 0 16 12" width="16" height="12"><path d="M1.2 4.4a9.8 9.8 0 0 1 13.6 0M3.7 7a6.2 6.2 0 0 1 8.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="10" r="1.6"/></svg>
+          <svg viewBox="0 0 27 12" width="27" height="12"><rect x="0" y="0" width="24" height="12" rx="3.5"/><rect x="25" y="4" width="2" height="4" rx="1" opacity=".45"/></svg>
+        </span>
+      </div>
+
+      <!-- Screen 1: feed card -->
+      <section class="screen screen-home" id="home">
+        <div class="feed-peek" aria-hidden="true"><i></i><i></i></div>
+
+        <article class="hero">
+          <div class="hero-bg" aria-hidden="true"></div>
+          <h1 class="hero-title">Brands on Drip</h1>
+          <p class="hero-sub">Shop their bestsellers</p>
+          <div class="brand-tabs" id="brandTabs" role="tablist"></div>
+          <div class="products" id="products"></div>
+          <button class="shop-now" type="button">Shop now</button>
+        </article>
+
+        <nav class="dock">
+          <button class="dock-home" type="button" aria-label="Home" id="btnHome"></button>
+          <button class="dock-pill" type="button" id="btnOverview">
+            <span class="dock-eyebrow">Hard to miss</span>
+            <span class="dock-title">Brands on Drip</span>
+          </button>
+          <button class="dock-count" type="button" id="btnRewards" aria-label="Rewards, upgrade 01">01</button>
+        </nav>
+      </section>
+
+      <!-- Screen 2: feed overview -->
+      <section class="screen screen-overview" id="overview" aria-hidden="true">
+        <div class="overview-scroll" id="overviewScroll"></div>
+        <button class="overview-close" type="button" aria-label="Close" id="btnCloseOverview"></button>
+      </section>
+
+      <!-- Screen 3: rewards -->
+      <section class="screen screen-rewards" id="rewards" aria-hidden="true">
+        <header class="rw-top">
+          <button class="rw-back" type="button" aria-label="Back" id="btnBack"></button>
+          <button class="rw-play" type="button" aria-label="How it works"></button>
+        </header>
+
+        <div class="rw-cards" id="rwCards"></div>
+
+        <p class="rw-copy" id="rwCopy"></p>
+
+        <div class="rw-gifts">
+          <div class="bubble bubble-lg" id="giftMain">
+            <div class="bubble-art"></div>
+            <span class="bubble-locked">LOCKED</span>
+          </div>
+          <div class="bubble bubble-sm" id="giftNext">
+            <div class="bubble-art"></div>
+            <span class="bubble-locked">LOCKED</span>
+          </div>
+          <p class="bubble-caption" id="giftNextName"></p>
+        </div>
+
+        <div class="rw-slider" id="rwSlider">
+          <div class="rw-labels" id="rwLabels"></div>
+          <div class="rw-track" id="rwTrack">
+            <span class="rw-orb"></span>
+            <span class="rw-knob" id="rwKnob"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
